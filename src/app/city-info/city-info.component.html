@@ -1,0 +1,126 @@
+<div class="city-container">
+  <!-- Интерполяция и пайпы -->
+  <header class="city-header">
+    <h1 class="city-title">{{ cityName | uppercase }}</h1>
+    <p class="city-subtitle">{{ cityInfo.nickname | titlecase }}</p>
+  </header>
+
+  <!-- Свойства и привязка данных -->
+  <section class="basic-info">
+    <h2>Основная информация</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="label">Основан:</span>
+        <span class="value">{{ foundedYear }} год</span>
+      </div>
+      <div class="info-card">
+        <span class="label">Возраст:</span>
+        <span class="value">{{ getFoundationYears() }} лет</span>
+      </div>
+      <div class="info-card">
+        <span class="label">Население:</span>
+        <span class="value">{{ population | number }} чел.</span>
+      </div>
+      <div class="info-card">
+        <span class="label">Площадь:</span>
+        <span class="value">{{ area }} км²</span>
+      </div>
+      <div class="info-card">
+        <span class="label">Плотность населения:</span>
+        <span class="value">{{ getPopulationDensity() }} чел/км²</span>
+      </div>
+      <div class="info-card">
+        <span class="label">Температура:</span>
+        <span class="value" [class.hot]="currentTemperature > 20" 
+                          [class.cold]="currentTemperature <= 10">
+          {{ currentTemperature }}°C
+        </span>
+      </div>
+    </div>
+    
+    <!-- Привязка к классам -->
+    <div class="capital-status" [class.capital]="isCapital" 
+                               [class.not-capital]="!isCapital">
+      Статус: {{ isCapital ? 'Столица' : 'Культурная столица' }}
+    </div>
+    
+    <!-- Обработка событий -->
+    <button class="toggle-btn" (click)="isCapital = !isCapital">
+      {{ isCapital ? 'Сделать культурной столицей' : 'Сделать столицей' }}
+    </button>
+  </section>
+
+  <!-- Директива ngIf -->
+  <section class="visitor-section" *ngIf="visitorName">
+    <h2>Привет, {{ visitorName }}!</h2>
+    <p>Рады видеть тебя в {{ cityName }}!</p>
+  </section>
+
+  <!-- Двусторонняя привязка -->
+  <section class="visitor-form">
+    <h2>Представьтесь</h2>
+    <div class="form-group">
+      <label for="visitorName">Ваше имя:</label>
+      <input type="text" id="visitorName" 
+             [(ngModel)]="visitorName" 
+             placeholder="Введите ваше имя">
+    </div>
+    
+    <div class="form-group">
+      <label for="favoriteAttraction">Любимая достопримечательность:</label>
+      <input type="text" id="favoriteAttraction" 
+             [(ngModel)]="favoriteAttraction"
+             placeholder="Добавьте свою достопримечательность">
+      <button (click)="addAttraction()" [disabled]="!favoriteAttraction.trim()">
+        Добавить
+      </button>
+    </div>
+  </section>
+
+  <!-- Директива ngFor -->
+  <section class="attractions">
+    <h2>Достопримечательности ({{ attractions.length }})</h2>
+    <p>Посещено: {{ visitedAttractionsCount }} из {{ attractions.length }}</p>
+    
+    <div class="attractions-grid">
+      <div *ngFor="let attraction of attractions; let i = index" 
+           class="attraction-card"
+           [class.visited]="attraction.visited"
+           [class.not-visited]="!attraction.visited">
+        
+        <h3>{{ i + 1 }}. {{ attraction.name }}</h3>
+        <p>Тип: {{ attraction.type | lowercase }}</p>
+        
+        <!-- Привязка к стилям -->
+        <span class="status-badge" 
+              [style.background-color]="attraction.visited ? '#4CAF50' : '#f44336'">
+          {{ attraction.visited ? 'Посещено' : 'Не посещено' }}
+        </span>
+        
+        <!-- Обработка событий -->
+        <button (click)="toggleVisited(i)">
+          {{ attraction.visited ? 'Отметить как непосещенное' : 'Отметить как посещенное' }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ngSwitch директивы -->
+  <section class="city-facts">
+    <h2>Интересные факты</h2>
+    <div [ngSwitch]="cityInfo.metroStations">
+      <p *ngSwitchCase="72" class="fact-item">
+        🚇 В городе {{ cityInfo.metroStations }} станций метро - это одно из самых глубоких метро в мире!
+      </p>
+      <p *ngSwitchCase="50" class="fact-item">
+        🚇 Метро продолжает расширяться!
+      </p>
+      <p *ngSwitchDefault class="fact-item">
+        🚇 Развитая система метрополитена
+      </p>
+    </div>
+    
+    <p class="fact-item">🌊 Город стоит на реке {{ cityInfo.river }}</p>
+    <p class="fact-item">👑 Основатель: {{ cityInfo.founder }}</p>
+  </section>
+</div>

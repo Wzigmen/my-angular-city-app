@@ -1,9 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { CityInfoComponent } from './city-info/city-info.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, CityInfoComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
